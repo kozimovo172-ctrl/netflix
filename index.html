@@ -1,206 +1,167 @@
+9860 3501 4631 8760
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.8.2/css/all.css"
-      integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-    <title></title>
-  </head>
-  <body>
-    <header class="showcase">
-      <div class="showcase-top">
-        <img src="img/logo.png" alt="Netflix" />
-        <a href="#" class="btn btn-rounded">Sign In</a>
-      </div>
-      <div class="showcase-content">
-        <h1>See what's next</h1>
-        <p>Watch anywhere. Cancel anytime</p>
-        <a href="#" class="btn btn-xl"
-          >Watch Free For 30 Days <i class="fas fa-chevron-right btn-icon"></i
-        ></a>
-      </div>
-    </header>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Uzkino.net — Kino, Serial va Uz Drama</title>
+  <script src="https://telegram.org"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <style>
+    :root { --bg: #08080a; --card: #131318; --gold: #d4af37; --gold-l: #f7d774; --text: #fff; --muted: #9ca3af; --border: rgba(212,175,55,0.3); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    .gold { background: linear-gradient(135deg, var(--gold-l), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-l), var(--gold)); color: #000; font-weight: 700; border: none; border-radius: 10px; padding: 11px; width: 100%; cursor: pointer; font-size: 14px; }
+    .btn-dark { background: #1e1e26; color: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; cursor: pointer; font-size: 12px; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(8,8,10,0.95); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .vip-badge { background: rgba(212,175,55,0.18); border: 1px solid var(--gold); color: var(--gold-l); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .page { display: none; padding: 14px; }
+    .page.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
+    .card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); position: relative; cursor: pointer; }
+    .card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .card-b { padding: 8px 10px; }
+    .card-t { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag-vip { position: absolute; top: 8px; right: 8px; background: var(--gold); color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+    input, select, textarea { width: 100%; background: #1c1c24; border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 11px; border-radius: 10px; font-size: 13px; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 12px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); font-size: 13px; }
+    .modal { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 200; overflow-y: auto; padding-bottom: 30px; }
+    .modal.active { display: block; }
+    video { width: 100%; max-height: 260px; background: #000; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; height: 62px; background: #0c0c10; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; z-index: 100; }
+    .nitem { text-align: center; color: var(--muted); font-size: 11px; cursor: pointer; }
+    .nitem.active { color: var(--gold-l); font-weight: 700; }
+    #auth { position: fixed; inset: 0; background: var(--bg); z-index: 900; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; width: 100%; max-width: 380px; }
+  </style>
+</head>
+<body>
 
-    <section class="tabs">
-      <div class="container">
-        <div id="tab-1" class="tab-item tab-border">
-          <i class="fas fa-door-open fa-3x"></i>
-          <p class="hide-sm">Cancel Anytime</p>
-        </div>
-        <div id="tab-2" class="tab-item">
-          <i class="fas fa-tablet-alt fa-3x"></i>
-          <p class="hide-sm">Watch anywhere</p>
-        </div>
-        <div id="tab-3" class="tab-item">
-          <i class="fas fa-tags fa-3x"></i>
-          <p class="hide-sm">Pick your price</p>
-        </div>
-      </div>
-    </section>
+  <!-- Kirish oynasi -->
+  <div id="auth">
+    <div class="auth-box">
+      <div style="text-align:center; margin-bottom:16px;">
 
-    <section class="tab-content">
-      <div class="container">
-        <!-- Tab Content 1 -->
-        <div id="tab-1-content" class="tab-content-item show">
-          <div class="tab-1-content-inner">
-            <div>
-              <p class="text-lg">
-                If you decide Netflix isn't for you - no problem. No commitment.
-                Cancel online anytime.
-              </p>
-              <a href="#" class="btn btn-lg">Watch Free for 30 days</a>
-            </div>
-            <img src="img/tab-content-1.png" alt="" />
-          </div>
-        </div>
+<div style="font-size:28px;">👑</div>
+        <div class="gold" style="font-size:22px;">Uzkino.net</div>
+      </div>
+      <input type="email" id="inEmail" placeholder="Email (Ega: kozimovo172@gmail.com)" />
+      <input type="password" id="inPass" placeholder="Parol (090909)" />
+      <button class="btn-gold" onclick="login()">Kirish</button>
+      <button class="btn-dark" style="width:100%; margin-top:8px;" onclick="guest()">Mehmon bo‘lib kirish</button>
+    </div>
+  </div>
 
-        <!-- Tab Content 2 -->
-        <div id="tab-2-content" class="tab-content-item">
-          <div class="tab-2-content-top">
-            <p class="text-lg">
-              Watch TV shows and movies anytime, anywhere - personalized for
-              you.
-            </p>
-            <a href="#" class="btn btn-lg">Watch Free for 30 days</a>
-          </div>
-          <div class="tab-2-content-bottom">
-            <div>
-              <img src="img/tab-content-2-1.png" alt="" />
-              <p class="text-md">Watch on your TV</p>
-              <p class="text-dark">
-                Smart TVs, PlayStation, Xbox, Chromecase, Apple TV, Blu-ray
-                players and more.
-              </p>
-            </div>
+  <header>
+    <div style="font-size:18px; cursor:pointer;" onclick="tab('home')">👑 <span class="gold">Uzkino.net</span></div>
+    <div class="vip-badge" id="vipStatus" onclick="buyVip()">ODDIY • PREMIUM OLISH</div>
+  </header>
 
-            <div>
-              <img src="img/tab-content-2-2.png" alt="" />
-              <p class="text-md">Watch instantly or download for later</p>
-              <p class="text-dark">
-                Available on phone and tablet, wherever you go
-              </p>
-            </div>
+  <!-- Bosh sahifa -->
+  <div id="p-home" class="page active">
+    <h4 style="margin-bottom:8px;">🔥 Barcha kinolar va Uz Drama</h4>
+    <div class="grid" id="movieGrid"></div>
+  </div>
 
-            <div>
-              <img src="img/tab-content-2-3.png" alt="" />
-              <p class="text-md">Use any computer</p>
-              <p class="text-dark">
-                Watch right on Netflix.com
-              </p>
-            </div>
-          </div>
-        </div>
+  <!-- Qidiruv -->
+  <div id="p-search" class="page">
+    <input type="text" id="qInput" placeholder="🔍 Kino nomini yozing..." oninput="render()" />
+    <div class="grid" id="searchGrid"></div>
+  </div>
 
-        <!-- Tab Content 3 -->
-        <div id="tab-3-content" class="tab-content-item">
-          <div class="text-center">
-            <p class="text-lg">
-              Choose one pland and watch everything on Netflix
-            </p>
-            <a href="#" class="btn btn-lg">Watch Free For 30 days</a>
-          </div>
+  <!-- Kino yuklash -->
+  <div id="p-upload" class="page">
+    <h3 class="gold" style="margin-bottom:12px;">📤 Yangi kino yuklash</h3>
+    <input type="text" id="uTitle" placeholder="Kino yoki serial nomi" />
+    <select id="uCat">
+      <option value="Uz Drama">Uz Drama</option>
+      <option value="Kino">Kino</option>
+      <option value="Serial">Serial</option>
+      <option value="Multfilm">Multfilm</option>
+    </select>
+    <input type="text" id="uPoster" placeholder="Poster rasm havolasi (https://...jpg)" />
+    <input type="text" id="uVideo" placeholder="Video havolasi (https://...mp4)" />
+    <select id="uAccess">
+      <option value="free">Bepul (Hammaga ochiq)</option>
+      <option value="vip">👑 Premium (VIP obunachilar uchun)</option>
+    </select>
+    <button class="btn-gold" onclick="addMovie()">🚀 Yuklash va hammaga ko‘rsatish</button>
+  </div>
 
-          <table class="table">
-            <thead>
-              <tr>
-                <th></th>
-                <th>Basic</th>
-                <th>Standard</th>
-                <th>Premium</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Monthly price after free month ends on 6/19/19</td>
-                <td>$8.99</td>
-                <td>$12.99</td>
-                <td>$15.99</td>
-              </tr>
-              <tr>
-                <td>HD Available</td>
-                <td><i class="fas fa-times"></i></td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-              </tr>
-              <tr>
-                <td>Ultra HD Available</td>
-                <td><i class="fas fa-times"></i></td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-              </tr>
-              <tr>
-                <td>Screens you can watch at the same time</td>
-                <td><i class="fas fa-times"></i></td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-              </tr>
-              <tr>
-                <td>Watch on your laptop, TV, phone and tablet</td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-              </tr>
-              <tr>
-                <td>Unlimited Movies and TV shows</td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-              </tr>
-              <tr>
-                <td>Cancel anytime</td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-              </tr>
-              <tr>
-                <td>First month Free</td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-                <td><i class="fas fa-check"></i></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+  <!-- Profil & Ega Paneli -->
+  <div id="p-profile" class="page">
+    <div class="row">
+      <div><b id="userName">Foydalanuvchi</b><div id="userRole" style="font-size:11px; color:var(--gold-l);">A'zo</div></div>
+      <button class="btn-dark" onclick="logout()">Chiqish</button>
+    </div>
 
-    <footer class="footer">
-      <p>Questions? Call 1-866-579-7127</p>
-      <div class="footer-cols">
-        <ul>
-          <li><a href="#">FAQ</a></li>
-          <li><a href="#">Investor Relations</a></li>
-          <li><a href="#">Ways To Watch</a></li>
-          <li><a href="#">Corporate Information</a></li>
-          <li><a href="#">Netflix Originals</a></li>
-        </ul>
-        <ul>
-          <li><a href="#">Help Center</a></li>
-          <li><a href="#">Jobs</a></li>
-          <li><a href="#">Terms Of Use</a></li>
-          <li><a href="#">Contact Us</a></li>
-        </ul>
-        <ul>
-          <li><a href="#">Account</a></li>
-          <li><a href="#">Redeem Gift Cards</a></li>
-          <li><a href="#">Privacy</a></li>
-          <li><a href="#">Speed Test</a></li>
-        </ul>
-        <ul>
-          <li><a href="#">Media Center</a></li>
-          <li><a href="#">Buy Gift Cards</a></li>
-          <li><a href="#">Cookie Preferences</a></li>
-          <li><a href="#">Legal Notices</a></li>
-        </ul>
-      </div>
-    </footer>
-    <script src="js/main.js"></script>
-  </body>
-</html>
+    <button class="btn-dark" style="width:100%; border-color:var(--gold); color:var(--gold-l); margin-top:10px;" onclick="openOwner()">👑 Ega (Owner) Paneli</button>
+
+    <div id="ownerPanel" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+      <h4 class="gold" style="margin-bottom:10px;">👑 Ega Paneli Sozlamalari</h4>
+      <div class="row"><span>Premium (VIP) tizimini yoqish</span><input type="checkbox" id="cfgVip" style="width:40px;margin:0;" onchange="saveCfg()"></div>
+      <div class="row"><span>Layk va Izohlarni yoqish</span><input type="checkbox" id="cfgSocial" style="width:40px;margin:0;" onchange="saveCfg()"></div>
+      <div class="row"><span>Texnik ishlar rejimi</span><input type="checkbox" id="cfgMaint" style="width:40px;margin:0;" onchange="saveCfg()"></div>
+    </div>
+  </div>
+
+  <!-- Video Pleyer -->
+  <div id="playerModal" class="modal">
+    <div style="display:flex; justify-content:space-between; padding:10px 14px; background:#0c0c10;">
+      <button class="btn-dark" onclick="closeVid()">⬅ Orqaga</button>
+      <span class="gold">Uzkino Player</span>
+      <button class="btn-dark" onclick="fullVid()">⛶ To‘liq ekran</button>
+    </div>
+    <video id="vPlayer" controls playsinline></video>
+    <div style="padding:14px;">
+      <h3 id="vTitle"></h3>
+      <div id="vCat" style="font-size:12px; color:var(--gold-l); margin:4px 0 12px;"></div>
+      <div id="socialBox" style="display:flex; gap:10px; margin-bottom:14px;">
+        <button class="btn-dark" onclick="likeVid()">👍 Layk (<span id="vLikes">0</span>)</button>
+
+</div>
+      <div id="commArea">
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="commIn" placeholder="Izoh yozing..." style="margin:0;" />
+          <button class="btn-gold" style="width:80px;" onclick="addComm()">Yuborish</button>
+        </div>
+        <div id="commList" style="margin-top:10px; font-size:13px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nitem active" onclick="tab('home', this)">🏠<br>Asosiy</div>
+    <div class="nitem" onclick="tab('search', this)">🔍<br>Qidiruv</div>
+    <div class="nitem" onclick="tab('upload', this)">➕<br>Yuklash</div>
+    <div class="nitem" onclick="tab('profile', this)">👤<br>Profil</div>
+  </nav>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) tg.expand();
+
+    // FIREBASE BAZASI (Yuklangan kinolar hammaga ko'rinishi uchun kalitingizni qo'ying)
+    const firebaseConfig = {
+      apiKey: "SIZNING_API_KEY",
+      authDomain: "SIZNING_https://firebaseapp.com",
+      projectId: "SIZNING_PROJECT_ID",
+      storageBucket: "SIZNING_https://appspot.com",
+      messagingSenderId: "000000000",
+      appId: "1:000000:web:000000"
+    };
+
+    let db = null;
+    if (firebaseConfig.apiKey !== "SIZNING_API_KEY" && window.firebase) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    }
+
+    let user = JSON.parse(localStorage.getItem('uzk_u')) || null;
+    let isVip = false;
+    let curIdx = 0;
+    let cfg = JSON.parse(localStorage.getItem('uzk_cfg')) || { vip: true, social: true, maint: false };
+    let movies = JSON.parse(localStorage.getItem('uzk_m')) || [
+      { id: 1, title: "Qalbim Chechagi (Uz Drama)", cat: "Uz Drama", access: "free", likes: 120, poster: "https://unsplash.com", video: "https://googleapis.com", comments: [] },
